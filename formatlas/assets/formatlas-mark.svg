@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Formatlas</title>
+  <rect width="64" height="64" rx="14" fill="#27292E"/>
+  <path fill="#F4F4F0" transform="translate(10 11.5) scale(.218)" d="M39 0h163l-38 58H1z M38 70h117l-38 49H0z M0 132h58v56H0z"/>
+</svg>

@@ -231,13 +231,14 @@ python -m formatlas --media frames "C:\Media\clip.mp4" --format png --frame-mode
 
 ---
 
-## Third-Party Components & Licenses
+## License & Third-Party Components
 
 Formatlas is developed by [Enes Karaca](https://github.com/eneeeskaraca). If you find Formatlas useful, consider starring this repository on GitHub.
 
-Packaged releases bundle open-source components including:
-- [FFmpeg 9.1 Full](https://github.com/FFmpeg/FFmpeg/tree/74e4393595) ([Gyan builds](https://www.gyan.dev/ffmpeg/builds/)) — GNU GPL v3
-- [Qt 6.12.0](https://download.qt.io/official_releases/qt/6.12/6.12.0/single/) & [Qt for Python / PySide6 6.12.0](https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.0-src/) — GNU LGPL v3
-- [Pillow](https://pillow.readthedocs.io/), [pillow-heif / libheif](https://pillow-heif.readthedocs.io/), [rawpy / LibRaw](https://pypi.org/project/rawpy/), [VTracer](https://pypi.org/project/vtracer/), [pypdf](https://pypi.org/project/pypdf/), [pikepdf](https://pypi.org/project/pikepdf/), [pdfplumber](https://pypi.org/project/pdfplumber/), [pypdfium2](https://pypi.org/project/pypdfium2/), [libarchive-c](https://pypi.org/project/libarchive-c/), [caj2pdf](https://github.com/rwv/caj2pdf-rust), and [yt-dlp](https://github.com/yt-dlp/yt-dlp)
+- **Formatlas source code:** Released under the [MIT License](LICENSE).
+- **Packaged Windows releases** bundle open-source third-party components under their own licenses, including:
+  - [FFmpeg 9.1 Full](https://github.com/FFmpeg/FFmpeg/tree/74e4393595) ([Gyan builds](https://www.gyan.dev/ffmpeg/builds/)) — GNU GPL v3
+  - [Qt 6.12.0](https://download.qt.io/official_releases/qt/6.12/6.12.0/single/) & [Qt for Python / PySide6 6.12.0](https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.0-src/) — GNU LGPL v3
+  - [Pillow](https://pillow.readthedocs.io/), [pillow-heif / libheif](https://pillow-heif.readthedocs.io/), [rawpy / LibRaw](https://pypi.org/project/rawpy/), [VTracer](https://pypi.org/project/vtracer/), [pypdf](https://pypi.org/project/pypdf/), [pikepdf](https://pypi.org/project/pikepdf/), [pdfplumber](https://pypi.org/project/pdfplumber/), [pypdfium2](https://pypi.org/project/pypdfium2/), [libarchive-c](https://pypi.org/project/libarchive-c/), [caj2pdf](https://github.com/rwv/caj2pdf-rust), and [yt-dlp](https://github.com/yt-dlp/yt-dlp)
 
-Full license texts and notices are included inside every release at `_internal/formatlas/assets/THIRD_PARTY_NOTICES.txt`.
+Full third-party license texts and notices are included inside every release at `_internal/formatlas/assets/THIRD_PARTY_NOTICES.txt`.

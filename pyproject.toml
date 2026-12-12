@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "formatlas"
+version = "0.47.1"
+description = "Windows için görsel, medya, belge ve disk dönüştürme araçları"
+authors = [{name = "Enes Karaca"}]
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "PySide6-Essentials==6.12.0",
+    "PySide6-Addons==6.12.0",
+    "Pillow==13.0.0",
+    "pillow-heif==1.8.1",
+    "rawpy==0.28.0",
+    "vtracer==0.6.15",
+    "libarchive-c==5.3",
+    "pypdf[crypto]==7.2.0",
+    "pypdfium2==5.15.2",
+    "pdfplumber==0.11.11",
+    "pikepdf==10.18.3",
+    "reportlab==5.1.2",
+    "python-docx==1.2.0",
+    "openpyxl==3.1.5",
+    "xlwt==1.3.0",
+    "markitdown[docx,pptx,xlsx,xls,pdf]==0.1.9",
+    "yt-dlp[default]==2026.11.23",
+]
+
+[project.gui-scripts]
+formatlas = "formatlas.app:main"
+
+[tool.setuptools.packages.find]
+include = ["formatlas*"]
+
+[tool.setuptools.package-data]
+formatlas = ["assets/*.ttf", "assets/*.png", "assets/*.svg", "assets/*-OFL.txt", "assets/demucs_worker.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+

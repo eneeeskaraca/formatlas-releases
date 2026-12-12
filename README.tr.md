@@ -231,13 +231,14 @@ python -m formatlas --media frames "C:\Medya\klip.mp4" --format png --frame-mode
 
 ---
 
-## Üçüncü Taraf Bileşenler ve Lisanslar
+## Lisans ve Üçüncü Taraf Bileşenler
 
 Formatlas, [Enes Karaca](https://github.com/eneeeskaraca) tarafından geliştirilmiştir. Formatlas’ı faydalı bulduysanız GitHub’da yıldız verebilirsiniz.
 
-Paketlenen açık kaynak bileşenler:
-- [FFmpeg 9.1 Full](https://github.com/FFmpeg/FFmpeg/tree/74e4393595) ([Gyan derlemeleri](https://www.gyan.dev/ffmpeg/builds/)) — GNU GPL v3
-- [Qt 6.12.0](https://download.qt.io/official_releases/qt/6.12/6.12.0/single/) ve [Qt for Python / PySide6 6.12.0](https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.0-src/) — GNU LGPL v3
-- [Pillow](https://pillow.readthedocs.io/), [pillow-heif / libheif](https://pillow-heif.readthedocs.io/), [rawpy / LibRaw](https://pypi.org/project/rawpy/), [VTracer](https://pypi.org/project/vtracer/), [pypdf](https://pypi.org/project/pypdf/), [pikepdf](https://pypi.org/project/pikepdf/), [pdfplumber](https://pypi.org/project/pdfplumber/), [pypdfium2](https://pypi.org/project/pypdfium2/), [libarchive-c](https://pypi.org/project/libarchive-c/), [caj2pdf](https://github.com/rwv/caj2pdf-rust) ve [yt-dlp](https://github.com/yt-dlp/yt-dlp)
+- **Formatlas kaynak kodu:** [MIT Lisansı](LICENSE) altında yayınlanmıştır.
+- **Paketlenen Windows sürümleri**, kendi lisanslarına tabi açık kaynaklı üçüncü taraf bileşenleri içerir:
+  - [FFmpeg 9.1 Full](https://github.com/FFmpeg/FFmpeg/tree/74e4393595) ([Gyan derlemeleri](https://www.gyan.dev/ffmpeg/builds/)) — GNU GPL v3
+  - [Qt 6.12.0](https://download.qt.io/official_releases/qt/6.12/6.12.0/single/) ve [Qt for Python / PySide6 6.12.0](https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.0-src/) — GNU LGPL v3
+  - [Pillow](https://pillow.readthedocs.io/), [pillow-heif / libheif](https://pillow-heif.readthedocs.io/), [rawpy / LibRaw](https://pypi.org/project/rawpy/), [VTracer](https://pypi.org/project/vtracer/), [pypdf](https://pypi.org/project/pypdf/), [pikepdf](https://pypi.org/project/pikepdf/), [pdfplumber](https://pypi.org/project/pdfplumber/), [pypdfium2](https://pypi.org/project/pypdfium2/), [libarchive-c](https://pypi.org/project/libarchive-c/), [caj2pdf](https://github.com/rwv/caj2pdf-rust) ve [yt-dlp](https://github.com/yt-dlp/yt-dlp)
 
-Tüm lisans metinleri ve bildirimler paket içinde `_internal/formatlas/assets/THIRD_PARTY_NOTICES.txt` dosyasında yer alır.
+Tüm üçüncü taraf lisans metinleri ve bildirimler paket içinde `_internal/formatlas/assets/THIRD_PARTY_NOTICES.txt` dosyasında yer alır.

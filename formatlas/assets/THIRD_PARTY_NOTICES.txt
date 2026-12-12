@@ -1,0 +1,22 @@
+Formatlas üçüncü taraf bildirimleri
+
+FFmpeg, FFprobe ve FFplay
+Gyan Doshi'nin 9.1 Full Windows x64 derlemesi, GNU GPL sürüm 3.
+Lisans metni ve derleme yapılandırması, pakette formatlas/tools/ffmpeg
+altındaki LICENSE ve README.txt dosyalarındadır.
+FFmpeg kaynak kodu: https://github.com/FFmpeg/FFmpeg/tree/74e4393595
+Derleme ve bağımlılık bilgileri: https://www.gyan.dev/ffmpeg/builds/
+Derleme sürümü: https://github.com/GyanD/codexffmpeg/releases/tag/9.1
+
+Qt 6.12.0 ve Qt for Python 6.12.0 (PySide6 ve Shiboken6)
+Qt ve Qt for Python topluluk sürümleri GNU LGPL sürüm 3 kapsamında kullanılır.
+Lisans metinleri paketteki ilgili .dist-info klasörlerindedir. Qt ve PySide6
+paylaşılan kütüphaneleri kurulu sürümde _internal dizinindedir. Taşınabilir
+sürümde EXE açılırken geçici çalışma dizinine ayrı dosyalar olarak çıkarılır.
+Qt kaynağı: https://download.qt.io/official_releases/qt/6.12/6.12.0/single/
+Qt for Python kaynağı: https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.0-src/
+Qt for Python üçüncü taraf lisansları: https://doc.qt.io/qtforpython-6/licenses.html
+
+Inter yazı tipi SIL Open Font License 1.1 ile sunulur. Lisans bu klasördeki
+Inter-OFL.txt dosyasındadır. Diğer bileşenlerin bildirimleri ve lisansları
+paketteki ilgili .dist-info ve araç klasörlerinde bulunur.

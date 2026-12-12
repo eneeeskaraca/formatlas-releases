@@ -1,0 +1,13 @@
+.venv/
+.tmp/
+__pycache__/
+.pytest_cache/
+build/
+dist/
+*.spec
+*.egg-info/
+.qa/
+.tools/
+/Formatlas.lnk
+*.py[cod]
+

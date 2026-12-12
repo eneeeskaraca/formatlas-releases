@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="tr-tr" Codepage="1254" xmlns="http://schemas.microsoft.com/wix/2006/localization">
+  <String Id="WelcomeDlgTitle">{\FormatlasHeading}Formatlas’a hoş geldiniz</String>
+  <String Id="WelcomeDlgDescription">{\FormatlasBody}Formatlas [ProductVersion] sürümünü bilgisayarınıza kurmak için İleri’ye tıklayın.</String>
+  <String Id="InstallDirDlgTitle">{\WixUI_Font_Title}Kurulum klasörü</String>
+  <String Id="InstallDirDlgDescription">Varsayılan konumu kullanın veya başka bir klasör seçin.</String>
+  <String Id="InstallDirDlgFolderLabel">Formatlas’ın kurulacağı klasör</String>
+  <String Id="VerifyReadyDlgInstallTitle">{\WixUI_Font_Title}Kuruluma hazır</String>
+  <String Id="VerifyReadyDlgInstallText">Kurulumu başlatmak için Yükle’ye tıklayın. Kurulum klasörünü değiştirmek için Geri’ye tıklayın.</String>
+  <String Id="ProgressDlgTitleInstalling">{\WixUI_Font_Title}Formatlas kuruluyor</String>
+  <String Id="ProgressDlgTextInstalling">Dosyalar bilgisayarınıza kopyalanıyor.</String>
+  <String Id="ExitDialogTitle">{\FormatlasHeading}Kurulum tamamlandı</String>
+  <String Id="ExitDialogDescription">{\FormatlasBody}Kurulum sihirbazını kapatmak için Son’a tıklayın.</String>
+</WixLocalization>

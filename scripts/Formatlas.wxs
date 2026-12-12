@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Formatlas" Language="1055" Codepage="1254"
+           Version="$(var.Version)" Manufacturer="Enes Karaca"
+           UpgradeCode="06426A5B-A00E-44D5-A77B-E22AF2B1B27F">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" SummaryCodepage="1254"/>
+    <MajorUpgrade DowngradeErrorMessage="Daha yeni bir Formatlas sürümü zaten kurulu."/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="mszip"/>
+    <Icon Id="Formatlas.ico" SourceFile="formatlas\assets\formatlas.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="Formatlas.ico"/>
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/eneeeskaraca/Formatlas"/>
+    <!-- Use an embedded copy so cleanup still runs if the installed EXE was deleted. -->
+    <Binary Id="MaintenanceTool" SourceFile=".tmp\installed\Formatlas\_internal\FormatlasMaintenance.exe"/>
+    <CustomAction Id="CloseFormatlas" BinaryKey="MaintenanceTool" ExeCommand="close" Execute="immediate" Return="check"/>
+    <CustomAction Id="CleanFormatlas" BinaryKey="MaintenanceTool" ExeCommand="remove" Execute="commit" Impersonate="yes" Return="check"/>
+    <InstallExecuteSequence>
+      <Custom Action="CloseFormatlas" Before="InstallValidate">REMOVE~="ALL" OR WIX_UPGRADE_DETECTED</Custom>
+      <Custom Action="CleanFormatlas" After="InstallInitialize">REMOVE~="ALL" AND NOT UPGRADINGPRODUCTCODE</Custom>
+    </InstallExecuteSequence>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="ProgramsDir" Name="Programs">
+          <Directory Id="INSTALLDIR" Name="Formatlas">
+            <Component Id="Application" Guid="CB736627-C26B-42ED-8CCF-C8651578F98E" Win64="yes">
+              <File Id="FormatlasExe" Source=".tmp\installed\Formatlas\Formatlas.exe"/>
+              <Shortcut Id="DesktopShortcut" Directory="DesktopFolder" Name="Formatlas" Target="[#FormatlasExe]" WorkingDirectory="INSTALLDIR" Icon="Formatlas.ico"/>
+              <Shortcut Id="StartShortcut" Directory="ProgramMenuFolder" Name="Formatlas" Target="[#FormatlasExe]" WorkingDirectory="INSTALLDIR" Icon="Formatlas.ico"/>
+              <RegistryValue Root="HKCU" Key="Software\Formatlas\Installation" Name="Path" Type="string" Value="[INSTALLDIR]" KeyPath="yes"/>
+              <RemoveFolder Id="EmptyProgramsCleanup" Directory="ProgramsDir" On="uninstall"/>
+              <RemoveFolder Id="AppDirCleanup" On="uninstall"/>
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="DesktopFolder"/>
+      <Directory Id="ProgramMenuFolder"/>
+    </Directory>
+    <Feature Id="Main" Title="Formatlas" Level="1">
+      <ComponentRef Id="Application"/>
+      <ComponentGroupRef Id="RuntimeFiles"/>
+    </Feature>
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR"/>
+    <WixVariable Id="WixUIDialogBmp" Value=".tmp\installed\side.bmp"/>
+    <WixVariable Id="WixUIBannerBmp" Value=".tmp\installed\header.bmp"/>
+    <WixVariable Id="WixUIInfoIco" Value="formatlas\assets\formatlas.ico"/>
+    <UI>
+      <UIRef Id="WixUI_InstallDir"/>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="AboutFormatlas" Order="10">NOT Installed AND NOT PATCH</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="AboutFormatlas" Order="10">1</Publish>
+      <TextStyle Id="FormatlasHeading" FaceName="Segoe UI" Size="13" Bold="yes" Red="39" Green="41" Blue="46"/>
+      <TextStyle Id="FormatlasBody" FaceName="Segoe UI" Size="9" Red="39" Green="41" Blue="46"/>
+      <TextStyle Id="FormatlasName" FaceName="Segoe UI" Size="10" Bold="yes" Red="39" Green="41" Blue="46"/>
+      <Dialog Id="AboutFormatlas" Width="370" Height="270" Title="[ProductName] Kurulumu">
+        <Control Id="Background" Type="Bitmap" X="0" Y="0" Width="370" Height="234" TabSkip="yes" Text="WixUI_Bmp_Dialog"/>
+        <Control Id="Heading" Type="Text" X="137" Y="17" Width="220" Height="23" Transparent="yes" NoPrefix="yes" Text="{\FormatlasHeading}Formatlas hakkında"/>
+        <Control Id="Intro" Type="Text" X="137" Y="47" Width="215" Height="51" Transparent="yes" NoPrefix="yes" Text="{\FormatlasBody}Formatlas’ı görsel, video, ses ve belge dönüşümlerini tek yerde toplamak için geliştirdim. Dosyalarınızı doğrudan bilgisayarınızda dönüştürebilirsiniz."/>
+        <Control Id="Developer" Type="Text" X="137" Y="104" Width="215" Height="17" Transparent="yes" Text="{\FormatlasName}Enes Karaca"/>
+        <Control Id="Profile" Type="Hyperlink" X="137" Y="123" Width="213" Height="16" Transparent="yes" Text="&lt;a href=&quot;https://github.com/eneeeskaraca&quot;&gt;GitHub profilim · @eneeeskaraca&lt;/a&gt;"/>
+        <Control Id="Support" Type="Text" X="137" Y="153" Width="216" Height="37" Transparent="yes" Text="{\FormatlasBody}Formatlas’ı beğendiyseniz GitHub’da bir yıldızla destek olmanız beni çok mutlu eder."/>
+        <Control Id="Project" Type="Hyperlink" X="137" Y="191" Width="215" Height="18" Transparent="yes" Text="&lt;a href=&quot;https://github.com/eneeeskaraca/Formatlas&quot;&gt;GitHub’da Formatlas’a yıldız ver&lt;/a&gt;"/>
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0"/>
+        <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Text="&amp;Geri">
+          <Publish Event="NewDialog" Value="WelcomeDlg">1</Publish>
+        </Control>
+        <Control Id="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17" Default="yes" Text="İ&amp;leri">
+          <Publish Event="NewDialog" Value="InstallDirDlg">1</Publish>
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Cancel="yes" Text="İptal">
+          <Publish Event="SpawnDialog" Value="CancelDlg">1</Publish>
+        </Control>
+      </Dialog>
+    </UI>
+  </Product>
+</Wix>
+
